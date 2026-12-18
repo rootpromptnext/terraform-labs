@@ -86,6 +86,7 @@ resource "aws_instance" "managed" {
   user_data = <<-USERDATA
     #!/bin/bash
     hostnamectl set-hostname managed-node.example.com
+    sudo apt update && sudo apt -y install ansible
   USERDATA
 
   tags = {
