@@ -1,6 +1,5 @@
 # Terraform - AWS EC2 Ubuntu 24.04
 
-
 ## Project Overview
 
 This Terraform project creates an AWS EC2 instance with:
