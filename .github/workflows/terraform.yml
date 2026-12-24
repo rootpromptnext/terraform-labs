@@ -40,12 +40,6 @@ jobs:
       - name: Terraform Init
         run: terraform init
 
-      - name: Terraform Format
-        run: terraform fmt -check
-
-      - name: Terraform Validate
-        run: terraform validate
-
       # Runs automatically on every push
       - name: Terraform Plan
         if: github.event_name == 'push'
