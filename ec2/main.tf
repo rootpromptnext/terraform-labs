@@ -1,4 +1,3 @@
-cat > main.tf <<'EOF'
 # Get Default VPC
 
 data "aws_vpc" "default" {
@@ -104,4 +103,3 @@ resource "aws_instance" "devops_vm" {
     OS   = "Ubuntu-24.04"
   }
 }
-EOF
