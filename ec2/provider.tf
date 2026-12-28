@@ -7,6 +7,14 @@ terraform {
       version = "~> 5.0"
     }
   }
+
+  cloud {
+    organization = "rootpromptnext"
+
+    workspaces {
+      name = "aws-tf-workspace"
+    }
+  }
 }
 
 provider "aws" {
