@@ -29,6 +29,8 @@ jobs:
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
+        with:
+          cli_config_credentials_token: ${{ secrets.TF_API_TOKEN }}
 
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
@@ -43,14 +45,14 @@ jobs:
       # Runs automatically on every push
       - name: Terraform Plan
         if: github.event_name == 'push'
-        run: terraform plan
+        run: terraform plan -no-color
 
       # Runs only when Apply is selected manually
       - name: Terraform Apply
         if: github.event_name == 'workflow_dispatch' && inputs.action == 'apply'
-        run: terraform apply -auto-approve
+        run: terraform apply -auto-approve -no-color
 
       # Runs only when Destroy is selected manually
       - name: Terraform Destroy
         if: github.event_name == 'workflow_dispatch' && inputs.action == 'destroy'
-        run: terraform destroy -auto-approve
+        run: terraform destroy -auto-approve -no-color
