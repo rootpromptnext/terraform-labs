@@ -52,6 +52,7 @@ Note:
 Never commit AWS credentials to GitHub or store them in Terraform files.
 Prefer IAM roles or AWS IAM Identity Center for longer-term use.
 
+
 ## 3. Create EC2 Key Pair
 
 Check whether the key pair already exists:
